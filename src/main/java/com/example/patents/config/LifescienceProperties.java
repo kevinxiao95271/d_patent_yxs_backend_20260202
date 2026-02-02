@@ -12,6 +12,7 @@ public class LifescienceProperties {
     private boolean loginEnabled;
     private String username;
     private String password;
+    private int timeout = 300000; // Default 5 minutes
 
     public String getBaseUrl() {
         return baseUrl;
@@ -75,5 +76,13 @@ public class LifescienceProperties {
 
     public void setPassword(String password) {
         this.password = password;
+    }
+
+    public int getTimeout() {
+        return timeout;
+    }
+
+    public void setTimeout(int timeout) {
+        this.timeout = timeout;
     }
 }

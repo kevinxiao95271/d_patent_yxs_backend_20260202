@@ -8,13 +8,14 @@ server:
 
 lifescience:
   base-url: https://lifescience.studio
-  api-key: ${LIFESCIENCE_API_KEY:}
+  api-key: sk-ZANlhsEMYpIxGbOMhJjI0qn6DjjEu8rZSPHksecgO5M
   flow-id: ${LIFESCIENCE_FLOW_ID:4ac9de9d-a47c-4c36-b75e-5e9dd0b4fc5c}
   input-type: chat
   output-type: chat
   login-enabled: true
-  username: ${LIFESCIENCE_USERNAME:}
-  password: ${LIFESCIENCE_PASSWORD:}
+  username: zhuanli_user
+  password: hen*DFT8rkg*atv1aum
+  timeout: 300000
 
 springdoc:
   api-docs:
