@@ -1,0 +1,31 @@
+Count: 30
+Pok¨¦dex Agent
+Simple Agent
+Custom Component Generator
+Basic Prompting
+Social Media Agent
+Text Sentiment Analysis
+News Aggregator
+Research Translation Loop
+Instagram Copywriter
+Meeting Summary
+Twitter Thread Generator
+Memory Chatbot
+Travel Planning Agents
+Sequential Tasks Agents
+Hybrid Search RAG
+Basic Prompt Chaining
+Youtube Analysis
+Price Deal Finder
+Blog Writer
+Market Research
+Image Sentiment Analysis
+Search agent
+Document Q&A
+Vector Store RAG
+Research Agent
+SEO Keyword Generator
+Financial Report Parser
+Portfolio Website Code Generator
+SaaS Pricing
+Invoice Summarizer
