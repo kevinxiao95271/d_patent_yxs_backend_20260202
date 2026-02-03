@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patent Search API Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        textarea { width: 100%; height: 150px; padding: 10px; font-family: monospace; }
+        button { padding: 10px 20px; background-color: #007bff; color: white; border: none; cursor: pointer; font-size: 16px; }
+        button:hover { background-color: #0056b3; }
+        button:disabled { background-color: #cccccc; }
+        #result { margin-top: 20px; white-space: pre-wrap; background: #f5f5f5; padding: 15px; border-radius: 4px; border: 1px solid #ddd; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h1>Patent Search API Test</h1>
+    
+    <div class="form-group">
+        <label for="apiUrl">API Endpoint:</label>
+        <input type="text" id="apiUrl" value="http://81.71.44.180:5054/patent_sch_1" style="width: 100%; padding: 8px;">
+        <small style="color: gray;">注意：端口可能会变化，请确认当前服务端口 (当前部署在 5054)</small>
+    </div>
+
+    <div class="form-group">
+        <label for="inputText">Search Text:</label>
+        <textarea id="inputText">发明名称 建立病毒性肝炎小鼠模型的方法 [57] 摘要
+
+本发明公开了一种建立病毒性肝炎小鼠模型的 方法。 该方法选择 100~1000pFu 量的鼠肝炎 3型 病毒(MHV-3),通过注射感染不同种系近亲繁殖 的 BALB/CJ、C3H/HEJ 和 A/J 纯系小鼠, 并观察 受感染后的小鼠的存活率和肝脏组织学变化, 从而 建立了曝发性肝炎、慢性肝炎和无症状小鼠这三种 严重程度不一、类似人类疾病过程的病毒性肝炎小 鼠模型。 该模型的建立为系统研究病毒性肝炎的 遗传调控、分子机理和防治措施提供了有力的工 具。</textarea>
+    </div>
+
+    <button id="submitBtn" onclick="callApi()">Submit Search</button>
+
+    <div id="result">Waiting for input...</div>
+
+    <script>
+        async function callApi() {
+            const url = document.getElementById('apiUrl').value;
+            const text = document.getElementById('inputText').value;
+            const resultDiv = document.getElementById('result');
+            const btn = document.getElementById('submitBtn');
+
+            if (!text.trim()) {
+                alert("Please enter some text");
+                return;
+            }
+
+            btn.disabled = true;
+            resultDiv.innerHTML = "Processing... (This may take up to 5 minutes)";
+            resultDiv.className = "";
+
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'text/plain'
+                    },
+                    body: text
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const data = await response.json();
+                resultDiv.textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                console.error('Error:', error);
+                resultDiv.innerHTML = `<span class="error">Error: ${error.message}</span>`;
+            } finally {
+                btn.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>

@@ -15,8 +15,10 @@ import java.nio.charset.StandardCharsets;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.CrossOrigin;
 
 @RestController
+@CrossOrigin(origins = "*")
 public class PatentSearchController {
     private final LifescienceClient client;
 
@@ -38,28 +40,22 @@ public class PatentSearchController {
             )
     )
     @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "OK")
+            @ApiResponse(responseCode = "200", description = "OK", content = @Content(mediaType = MediaType.TEXT_PLAIN_VALUE, schema = @Schema(type = "string")))
     })
-    @PostMapping(value = "/patent_sch_1", consumes = MediaType.TEXT_PLAIN_VALUE, produces = MediaType.APPLICATION_JSON_VALUE + ";charset=UTF-8")
-    public PatentSearchResponse patentSearch(@RequestBody byte[] body) {
+    @PostMapping(value = "/patent_sch_1", consumes = MediaType.TEXT_PLAIN_VALUE, produces = MediaType.TEXT_PLAIN_VALUE + ";charset=UTF-8")
+    public String patentSearch(@RequestBody byte[] body) {
         String text = new String(body, StandardCharsets.UTF_8);
         Map<String, Object> result = client.runFlow(text);
         Map<String, Object> remoteResponse = asMap(result.get("remote_response"));
-        String displayText = extractDisplayText(remoteResponse);
-        String sessionId = extractSessionId(remoteResponse);
-        return new PatentSearchResponse(
-                displayText,
-                sessionId,
-                result.get("remote_url").toString(),
-                result.get("remote_method").toString(),
-                asMap(result.get("remote_request")),
-                remoteResponse
-        );
+        return extractDisplayText(remoteResponse);
     }
 
-    private String extractSessionId(Map<String, Object> remoteResponse) {
-        Object sessionId = remoteResponse.get("session_id");
-        return sessionId == null ? "" : sessionId.toString();
+    @SuppressWarnings("unchecked")
+    private Map<String, Object> asMap(Object value) {
+        if (value instanceof Map) {
+            return (Map<String, Object>) value;
+        }
+        return Collections.emptyMap();
     }
 
     private String extractDisplayText(Map<String, Object> remoteResponse) {
@@ -98,55 +94,5 @@ public class PatentSearchController {
             return ((String) artifactText).trim();
         }
         return "";
-    }
-
-    @SuppressWarnings("unchecked")
-    private Map<String, Object> asMap(Object value) {
-        if (value instanceof Map) {
-            return (Map<String, Object>) value;
-        }
-        return Collections.emptyMap();
-    }
-
-    public static class PatentSearchResponse {
-        private String displayText;
-        private String sessionId;
-        private String remoteUrl;
-        private String remoteMethod;
-        private Map<String, Object> remoteRequest;
-        private Map<String, Object> remoteResponse;
-
-        public PatentSearchResponse(String displayText, String sessionId, String remoteUrl, String remoteMethod, Map<String, Object> remoteRequest, Map<String, Object> remoteResponse) {
-            this.displayText = displayText;
-            this.sessionId = sessionId;
-            this.remoteUrl = remoteUrl;
-            this.remoteMethod = remoteMethod;
-            this.remoteRequest = remoteRequest;
-            this.remoteResponse = remoteResponse;
-        }
-
-        public String getDisplayText() {
-            return displayText;
-        }
-
-        public String getSessionId() {
-            return sessionId;
-        }
-
-        public String getRemoteUrl() {
-            return remoteUrl;
-        }
-
-        public String getRemoteMethod() {
-            return remoteMethod;
-        }
-
-        public Map<String, Object> getRemoteRequest() {
-            return remoteRequest;
-        }
-
-        public Map<String, Object> getRemoteResponse() {
-            return remoteResponse;
-        }
     }
 }
